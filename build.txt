@@ -12,3 +12,10 @@ cmake --build build-simulator --target clean
 cmake --build build-simulator
 
 .\build-simulator\firmware.exe
+
+====================================================================================
+
+# .sh
+
+
+# .bat
