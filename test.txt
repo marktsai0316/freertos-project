@@ -31,6 +31,8 @@ git config -f .gitmodules submodule.FreeRTOS-Kernel.path FreeRTOS-Kernel
 git config -f .gitmodules submodule.FreeRTOS-Kernel.url https://github.com/FreeRTOS/FreeRTOS-Kernel.git
 git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.path FreeRTOS-Plus-TCP
 git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.url https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git
+git config -f .gitmodules submodule.third_party/cJSON.path third_party/cJSON
+git config -f .gitmodules submodule.third_party/cJSON.url https://github.com/DaveGamble/cJSON.git
 
 
 
@@ -38,3 +40,9 @@ git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.url https://github.com/Fre
 git add .gitmodules
 git commit -m "Fix missing submodule configuration"
 git push
+
+
+
+
+
+如果 Submodule 是官方 Repository,你通常沒有官方 Repository 的寫入權限，因此建議先在 GitHub 建立自己的 Fork

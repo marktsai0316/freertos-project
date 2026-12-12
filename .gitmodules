@@ -5,5 +5,5 @@
 	path = FreeRTOS-Plus-TCP
 	url = https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git
 [submodule "third_party/cJSON"]
-    path = third_party/cJSON
+	path = third_party/cJSON
     url = https://github.com/DaveGamble/cJSON.git
