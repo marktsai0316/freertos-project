@@ -133,14 +133,18 @@ extern void ping_gateway(NetworkEndPoint_t *ep);
             /* Start Ping Task */
             if (pingHandle == NULL)
             {
+                
 extern void ping_task(void *param);
+                
                 xTaskCreate(
-                    ping_task, //see network/ping.c
+                    ping_task, 
+                    "Network",
                     1024,
                     ep,
                     2,
                     &pingHandle
                 );
+
             }
 
 
