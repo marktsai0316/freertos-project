@@ -14,24 +14,25 @@ static NetworkEndPoint_t endpoint;
 
 static const uint8_t ip[4] =
 {
-    192, 168, 18, 200
+    192, 168, 18, 200   //TODO: Change this to your desired static IP address
 };
 
 static const uint8_t mask[4] =
 {
-    255, 255, 255, 0
+    255, 255, 255, 0    //TODO: Change this to your desired subnet mask
 };
 
 static const uint8_t gateway[4] =
 {
-    192, 168, 18, 1
+    192, 168, 18, 1    //TODO: Change this to your desired gateway address
 };
 
 static const uint8_t dns[4] =
 {
-    192, 168, 18, 1
+    192, 168, 18, 1    //TODO: Change this to your desired DNS server address
 };
 
+//TODO: Change the MAC address to your desired value. The first byte should be even (0x02, 0x04, 0x06, etc.) to indicate a locally administered address.
 static const uint8_t mac[6] =
 {
     0x02, 0x12, 0x00,
@@ -62,6 +63,7 @@ void network_init(void)
     );
 
     /* Enable DHCP client */
+    //TODO: Uncomment the following line to enable DHCP. Make sure to comment out the static IP configuration above if you do so.
     //endpoint.bits.bWantDHCP = pdTRUE;
 
     configASSERT(
@@ -126,7 +128,7 @@ void vApplicationIPNetworkEventHook_Multi(
                 printf("[HTTP] Task creation failed\n");
             }
 extern void ping_gateway(NetworkEndPoint_t *ep);
-            ping_gateway(ep);
+            ping_gateway(ep); //see network/ping.c
 
             /* Start Ping Task */
             if (pingHandle == NULL)
@@ -134,7 +136,6 @@ extern void ping_gateway(NetworkEndPoint_t *ep);
 extern void ping_task(void *param);
                 xTaskCreate(
                     ping_task, //see network/ping.c
-                    "PING",
                     1024,
                     ep,
                     2,

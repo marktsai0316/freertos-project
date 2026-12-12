@@ -4,6 +4,7 @@
 #include "FreeRTOS_IP.h"
 #include "FreeRTOS_Routing.h"
 
+
 void ping_gateway(NetworkEndPoint_t *ep)
 {
     uint32_t gateway =
@@ -24,7 +25,7 @@ void ping_gateway(NetworkEndPoint_t *ep)
     printf("[PING] Request ID=%ld\n", (long)id);
 }
 
-//detect Gateway Link Status.
+
 void ping_task(void *pvParameters)
 {
     NetworkEndPoint_t *ep =

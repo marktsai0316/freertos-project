@@ -1,21 +1,73 @@
 git --version
 
+# config
 git config --global user.name "Mark Tsai"
 git config --global user.email "marktsai0316@gmail.com"
+git config --global --list
+git config --list
+git config --global --list
+    user.name=Mark Tsai
+    user.email=marktsai0316@gmail.com
+git config --system --list
+    diff.astextplain.textconv=astextplain
+    filter.lfs.clean=git-lfs clean -- %f
+    filter.lfs.smudge=git-lfs smudge -- %f
+    filter.lfs.process=git-lfs filter-process
+    filter.lfs.required=true
+    http.sslbackend=schannel
+    core.autocrlf=true
+    core.fscache=true
+    core.symlinks=false
+    pull.rebase=false
+    credential.helper=manager
+    credential.https://dev.azure.com.usehttppath=true
+    init.defaultbranch=master
+git config --local --list
+    core.repositoryformatversion=0
+    core.filemode=false
+    core.bare=false
+    core.logallrefupdates=true
+    core.symlinks=false
+    core.ignorecase=true
+    remote.origin.url=https://github.com/marktsai0316/freertos-project.git
+    remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+    branch.main.remote=origin
+    branch.main.merge=refs/heads/main
+
+# .gitconfig    
+PS C:\Users\Mark\freertos-project> git config --show-origin --get user.name
+file:C:/Users/Mark/.gitconfig   Mark Tsai
+PS C:\Users\Mark\freertos-project> type ..\.gitconfig
+[user]
+        name = Mark Tsai
+        email = marktsai0316@gmail.com
+
+# .git/config
+
+# .gitignore
+
+# .gitmodules
 
 
 # 加入 Git Submodule
-
 git submodule add https://github.com/FreeRTOS/FreeRTOS-Kernel.git FreeRTOS-Kernel
 git submodule add https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git FreeRTOS-Plus-TCP
 git submodule add https://github.com/DaveGamble/cJSON.git third_party/cJSON
 
-
+# git -C 用於指定 Git 指令的工作目錄（Working Directory）git 
 git -C FreeRTOS-Kernel rev-parse --show-toplevel
 git -C FreeRTOS-Plus-TCP rev-parse --show-toplevel
 git -C third_party/cJSON rev-parse --show-toplevel
 
+git rev-parse HEAD	完整 Commit ID
+git rev-parse --short HEAD	簡短 Commit ID
+git rev-parse HEAD~1	上一個 Commit ID
+git rev-parse --show-toplevel	Repository 根目錄
+git rev-parse --git-dir	Git 資料目錄
+git rev-parse --is-inside-work-tree	是否位於 Git 工作樹內
+git rev-parse --abbrev-ref HEAD	目前 Branch 名稱（Detached HEAD 時為 HEAD）
 
+// git rev-parse --abbrev-ref HEAD == git symbolic-ref --short HEAD
 
 git -C FreeRTOS-Kernel status
 git -C FreeRTOS-Plus-TCP status
@@ -66,3 +118,35 @@ git ls-tree --stage
 
 
 如果 Submodule 是官方 Repository,你通常沒有官方 Repository 的寫入權限，因此建議先在 GitHub 建立自己的 Fork
+
+
+
+# git submodule
+
+
+# git status
+# git remote
+# git remote -v
+PS C:\Users\Mark\freertos-project> git remote
+origin
+PS C:\Users\Mark\freertos-project> git remote -v
+origin  https://github.com/marktsai0316/freertos-project.git (fetch)
+origin  https://github.com/marktsai0316/freertos-project.git (push)
+
+# git pull
+# git push
+PS C:\Users\Mark\freertos-project> git pull
+Already up to date.
+PS C:\Users\Mark\freertos-project> git push
+Everything up-to-date
+
+# git branch
+PS C:\Users\Mark\freertos-project> git branch
+* main
+
+# git log
+
+
+
+HEAD -> main
+Orignls 
