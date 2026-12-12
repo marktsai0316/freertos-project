@@ -1,0 +1,90 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(FreeRTOS_Project LANGUAGES C)
+
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+set(BOARD "simulator" CACHE STRING "Target board")
+
+# Board configuration
+include(${CMAKE_CURRENT_SOURCE_DIR}/board.cmake)
+
+# FreeRTOS configuration
+add_library(freertos_config INTERFACE)
+
+target_include_directories(freertos_config SYSTEM
+    INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# FreeRTOS Kernel
+add_subdirectory(FreeRTOS-Kernel)
+
+# FreeRTOS+TCP Configuration
+add_library(freertos_plus_tcp_config INTERFACE)
+
+target_include_directories(
+    freertos_plus_tcp_config
+    INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+set(FREERTOS_PLUS_TCP_NETWORK_IF
+    "WIN_PCAP" CACHE STRING "" FORCE)
+
+set(FREERTOS_PLUS_TCP_BUFFER_ALLOCATION
+    "2" CACHE STRING "" FORCE)
+
+add_subdirectory(FreeRTOS-Plus-TCP)
+
+if(BOARD STREQUAL "simulator")
+
+    target_include_directories(
+        freertos_plus_tcp_network_if
+        PRIVATE
+            "${PCAP_INCLUDE_DIR}"
+            #"third_party/winpcap/include"
+    )
+
+    target_link_libraries(
+        freertos_plus_tcp_network_if
+        PRIVATE
+            "${PCAP_LIBRARY}"
+            ws2_32
+    )
+
+endif()
+
+# Board Support Package
+add_subdirectory(bsp/${BOARD})
+
+# JSON Library
+set(ENABLE_CJSON_TEST OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+add_subdirectory(third_party/cJSON)
+
+# Firmware Application
+add_executable(firmware
+    app/main.c
+    app/network/network.c
+    app/network/network_hooks.c
+    app/http/http_server.c
+    app/redfish/redfish.c
+    app/network/ping.c
+)
+
+target_include_directories(firmware PRIVATE
+    app/network
+    app/http
+    app/redfish
+    third_party/cJSON
+)
+
+target_link_libraries(firmware PRIVATE
+    freertos_kernel
+    freertos_plus_tcp
+    bsp
+    cjson
+)
