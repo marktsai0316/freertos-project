@@ -329,5 +329,9 @@ extern void vLoggingPrintf( const char * pcFormatString,
 
 //#define FreeRTOS_debug_printf(X)    printf X
 //#define FreeRTOS_printf(X)          printf X
+#define ipconfigUSE_SSDP    1
+//這兩個設定讓 TCP/IP Stack 負責相關封包檢查，而不是完全依賴 Network Driver。它們本身不會自動啟用 SSDP Multicast
+#define ipconfigETHERNET_DRIVER_FILTERS_FRAME_TYPES  0
+#define ipconfigETHERNET_DRIVER_FILTERS_PACKETS      0
 
 #endif /* FREERTOS_IP_CONFIG_H */
