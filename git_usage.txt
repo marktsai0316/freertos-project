@@ -24,7 +24,9 @@ git -C third_party/cJSON status
 
 # 160000 表示 Git 將該目錄視為 submodule。
 git ls-files --stage | Select-String "160000"
-
+git ls-files --stage third_party/cJSON
+git ls-files
+git ls-tree HEAD
 
 # 手動重建 .gitmodules
 git config -f .gitmodules submodule.FreeRTOS-Kernel.path FreeRTOS-Kernel
@@ -33,15 +35,33 @@ git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.path FreeRTOS-Plus-TCP
 git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.url https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git
 git config -f .gitmodules submodule.third_party/cJSON.path third_party/cJSON
 git config -f .gitmodules submodule.third_party/cJSON.url https://github.com/DaveGamble/cJSON.git
+git config -f .gitmodules --list
 
+# Commit ID 是 Git 中每一次 Commit 的唯一識別碼（Hash），用來識別特定版本的程式碼
+160000 8f23a9b73c4e68f15bdb6d94c742c13f4d8c91a2 0 third_party/cJSON
 
+PS C:\Users\Mark\freertos-project> git rev-parse HEAD
+38527b1df35fb4e40268c115d462aaa9395363b3
+PS C:\Users\Mark\freertos-project> git -C third_party/cJSON rev-parse HEAD
+6d9f2443ab071f86e5d9b43025a40929ec41c46c
+PS C:\Users\Mark\freertos-project> git -C third_party/cJSON rev-parse --short HEAD
+6d9f244
 
+# Commit Log
+git log
+git log --oneline -10 
+git -C third_party/cJSON log --oneline -10
 
+# Commit & Push 
 git add .gitmodules
 git commit -m "Fix missing submodule configuration"
 git push
 
-
+# HEAD
+git rev-parse HEAD
+git symbolic-ref HEAD
+git ls-tree HEAD
+git ls-tree --stage
 
 
 
