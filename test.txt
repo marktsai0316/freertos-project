@@ -2,3 +2,39 @@ git --version
 
 git config --global user.name "Mark Tsai"
 git config --global user.email "marktsai0316@gmail.com"
+
+
+# 加入 Git Submodule
+
+git submodule add https://github.com/FreeRTOS/FreeRTOS-Kernel.git FreeRTOS-Kernel
+git submodule add https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git FreeRTOS-Plus-TCP
+git submodule add https://github.com/DaveGamble/cJSON.git third_party/cJSON
+
+
+git -C FreeRTOS-Kernel rev-parse --show-toplevel
+git -C FreeRTOS-Plus-TCP rev-parse --show-toplevel
+git -C third_party/cJSON rev-parse --show-toplevel
+
+
+
+git -C FreeRTOS-Kernel status
+git -C FreeRTOS-Plus-TCP status
+git -C third_party/cJSON status
+
+
+# 160000 表示 Git 將該目錄視為 submodule。
+git ls-files --stage | Select-String "160000"
+
+
+# 手動重建 .gitmodules
+git config -f .gitmodules submodule.FreeRTOS-Kernel.path FreeRTOS-Kernel
+git config -f .gitmodules submodule.FreeRTOS-Kernel.url https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.path FreeRTOS-Plus-TCP
+git config -f .gitmodules submodule.FreeRTOS-Plus-TCP.url https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git
+
+
+
+
+git add .gitmodules
+git commit -m "Fix missing submodule configuration"
+git push
