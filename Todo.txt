@@ -1,0 +1,14 @@
+https Server + redfish
+
+
+ssdp Server
+SSDP 是基於 UDP Multicast 的應用層協定，主要用於區域網路的裝置自動探索（Device Discovery）。
+
+- SSDP v0.1：UDP Unicast Server
+- SSDP v0.2：Multicast RX / M-SEARCH
+- SSDP v0.3：Redfish Discovery Response
+- SSDP v0.4：NOTIFY Alive / Byebye
+- SSDP v0.5：IGMP Group Membership
+
+SSDP v0.2
+python tools/ssdp_test.py 192.168.18.200

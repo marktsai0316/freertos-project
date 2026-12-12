@@ -75,6 +75,13 @@ add_executable(firmware
     app/network/ping.c
 )
 
+target_sources(firmware PRIVATE
+    app/ssdp/ssdp.c
+)
+
+target_include_directories(firmware PRIVATE
+    app/ssdp
+)
 target_include_directories(firmware PRIVATE
     app/network
     app/http

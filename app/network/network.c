@@ -6,6 +6,7 @@
 
 #include "network.h"
 #include "http_server.h"
+#include "ssdp.h"
 
 #include <stdio.h>
 
@@ -77,6 +78,9 @@ void vApplicationIPNetworkEventHook_Multi(
 {
     static BaseType_t started = pdFALSE;
     static TaskHandle_t pingHandle = NULL;
+    static BaseType_t ssdp_started = pdFALSE;
+
+
     char buffer[16];
 
     if (ep != &endpoint)
@@ -133,12 +137,12 @@ extern void ping_gateway(NetworkEndPoint_t *ep);
             /* Start Ping Task */
             if (pingHandle == NULL)
             {
-                
+
 extern void ping_task(void *param);
                 
                 xTaskCreate(
                     ping_task, 
-                    "Network",
+                    "Ping",
                     1024,
                     ep,
                     2,
@@ -147,6 +151,22 @@ extern void ping_task(void *param);
 
             }
 
+            /*
+            * SSDP Server
+            */
+            if (!ssdp_started)
+            {
+                if (xTaskCreate(
+                        ssdp_server_task,
+                        "SSDP",
+                        2048,
+                        ep,
+                        2,
+                        NULL) == pdPASS)
+                {
+                    ssdp_started = pdTRUE;
+                }
+            }
 
 
 
