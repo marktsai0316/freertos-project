@@ -13,7 +13,7 @@ CMakeCache.txt
 *.dll
 *.elf
 *.bin
-*.img
+
 
 # Temporary
 *.log
@@ -23,3 +23,4 @@ CMakeCache.txt
 .env
 *.key
 *.pem
+storage.img
