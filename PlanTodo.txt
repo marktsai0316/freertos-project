@@ -37,3 +37,12 @@ v0.5 Redfish Systems / Managers / Chassis
 v0.6 Redfish Power Control + Virtual GPIO
 v0.7 HTTPS / TLS / Authentication
 v0.8 Nuvoton NCT6694B BSP 整合（需確認 SDK 與硬體支援）
+
+
+
+
+
+
+
+
+freeRTOS+ FAT

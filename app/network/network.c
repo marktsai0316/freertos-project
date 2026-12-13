@@ -132,14 +132,14 @@ void vApplicationIPNetworkEventHook_Multi(
                 printf("[HTTP] Task creation failed\n");
             }
 extern void ping_gateway(NetworkEndPoint_t *ep);
-            ping_gateway(ep); //see network/ping.c
+//            ping_gateway(ep); //see network/ping.c
 
             /* Start Ping Task */
             if (pingHandle == NULL)
             {
 
 extern void ping_task(void *param);
-                
+/*                
                 xTaskCreate(
                     ping_task, 
                     "Ping",
@@ -148,7 +148,7 @@ extern void ping_task(void *param);
                     2,
                     &pingHandle
                 );
-
+*/
             }
 
             /*

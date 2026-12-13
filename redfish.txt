@@ -1,0 +1,9 @@
+http://192.168.18.200:8080/redfish/v1
+
+#http://192.168.18.200:8080/redfish/v1/Systems
+#http://192.168.18.200:8080/redfish/v1/Systems/1
+{"@odata.id":"/redfish/v1/Systems/1","@odata.type":"#ComputerSystem.v1_0_0.ComputerSystem","Id":"1","Name":"Virtual Host","SystemType":"Physical","PowerState":"Off","Oem":{"Simulator":{"ACPIState":"S5"}},"Actions":{"#ComputerSystem.Reset":{"target":"/redfish/v1/Systems/1/Actions/ComputerSystem.Reset","ResetType@Redfish.AllowableValues":["On","ForceOff","ForceRestart"]}}}
+
+# http://192.168.18.200:8080/redfish/v1/Managers
+# http://192.168.18.200:8080/redfish/v1/Managers/1
+{"@odata.id":"/redfish/v1/Managers/1","Id":"1","Name":"Virtual eBMC","ManagerType":"BMC","FirmwareVersion":"0.4.0","Model":"Simulator BSP"}
