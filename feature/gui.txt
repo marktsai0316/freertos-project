@@ -102,3 +102,32 @@ LVGL 9.x 已經提供 SDL2 Driver，因此 v0.1 不需要自行實作：
 - SDL Event Polling
 這些功能由 LVGL SDL Driver 處理。
 
+bsp/
+├── include/
+│   ├── bsp_gui.h
+│   ├── bsp_display.h
+│   └── bsp_input.h
+│
+├── common/
+│   └── gui/
+│       └── gui_bsp.c
+│
+├── simulator/
+│   └── gui/
+│       ├── display_sdl.c
+│       └── input_sdl.c
+│
+├── esio/
+│   └── gui/
+│       ├── display_spi.c
+│       └── input_gpio.c
+│
+├── stm32/
+│   └── gui/
+│       ├── display_ltdc.c
+│       └── input_gt911.c
+│
+└── esp32/
+    └── gui/
+        ├── display_rgb.c
+        └── input_ft6336.c
