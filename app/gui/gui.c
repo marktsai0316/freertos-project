@@ -1,13 +1,120 @@
 #include <stdio.h>
+#include <stdint.h>
 
 #include "FreeRTOS.h"
 #include "task.h"
 
 #include "lvgl.h"
-
-#include "gui.h"
 #include "bsp_gui.h"
+#include "gui.h"
 
+static lv_obj_t *counter_label;
+static uint32_t counter = 0;
+
+static void button_event_cb(lv_event_t *event)
+{
+    if (lv_event_get_code(event) == LV_EVENT_CLICKED)
+    {
+        counter++;
+
+        lv_label_set_text_fmt(
+            counter_label,
+            "Counter: %lu",
+            (unsigned long)counter
+        );
+
+        printf("[GUI] Counter: %lu\n",
+               (unsigned long)counter);
+    }
+}
+
+static void gui_create_screen(void)
+{
+    lv_obj_t *screen = lv_screen_active();
+
+    lv_obj_set_style_bg_color(
+        screen,
+        lv_color_hex(0xF4F6F9),
+        0
+    );
+
+    /* Title */
+
+    lv_obj_t *title = lv_label_create(screen);
+
+    lv_label_set_text(title, "Hello FreeRTOS!");
+
+    lv_obj_set_style_text_font(
+        title,
+        &lv_font_montserrat_24,
+        0
+    );
+
+    lv_obj_align(
+        title,
+        LV_ALIGN_CENTER,
+        0,
+        -100
+    );
+
+    /* Version */
+
+    lv_obj_t *version = lv_label_create(screen);
+
+    lv_label_set_text(
+        version,
+        "GUI BSP v0.1 | LVGL + SDL2"
+    );
+
+    lv_obj_align(
+        version,
+        LV_ALIGN_CENTER,
+        0,
+        -55
+    );
+
+    /* Counter */
+
+    counter_label = lv_label_create(screen);
+
+    lv_label_set_text(
+        counter_label,
+        "Counter: 0"
+    );
+
+    lv_obj_align(
+        counter_label,
+        LV_ALIGN_CENTER,
+        0,
+        0
+    );
+
+    /* Button */
+
+    lv_obj_t *button = lv_button_create(screen);
+
+    lv_obj_set_size(button, 160, 50);
+
+    lv_obj_align(
+        button,
+        LV_ALIGN_CENTER,
+        0,
+        65
+    );
+
+    lv_obj_add_event_cb(
+        button,
+        button_event_cb,
+        LV_EVENT_CLICKED,
+        NULL
+    );
+
+    lv_obj_t *label = lv_label_create(button);
+
+    lv_label_set_text(label, "Click Me");
+
+    lv_obj_center(label);
+}
 void gui_task(void *arg)
 {
     (void)arg;
@@ -21,20 +128,17 @@ void gui_task(void *arg)
         printf("[GUI] BSP init failed\n");
 
         vTaskDelete(NULL);
-
         return;
     }
 
     gui_create_screen();
 
-    printf("[GUI] Screen ready\n");
+    printf("[GUI] Screen created\n");
 
     while (1)
     {
         lv_timer_handler();
 
-        TickType_t delay = pdMS_TO_TICKS(5);
-
-        vTaskDelay(delay > 0 ? delay : 1);
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }

@@ -15,11 +15,9 @@ target_sources(firmware PRIVATE
 )
 
 target_include_directories(firmware PRIVATE
-
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 target_link_libraries(firmware PRIVATE
-
     lvgl
 )

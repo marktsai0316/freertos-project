@@ -163,7 +163,7 @@ target_link_libraries(firmware
 )
  
 
-if(ENABLE_GUI_9)
+if(ENABLE_GUI)
 
     #gui1 + lvgl + bsp_display
     add_subdirectory(app/gui)
@@ -175,7 +175,7 @@ if(ENABLE_GUI_9)
 
 endif()
 
-if(ENABLE_GUI AND BOARD STREQUAL "simulator")
+if(ENABLE_GUI_9 AND BOARD STREQUAL "simulator0")
     #gui0 + lvgl + sdl2
     target_sources(firmware
         PRIVATE
