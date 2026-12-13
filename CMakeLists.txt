@@ -104,6 +104,17 @@ set(ENABLE_CJSON_TEST OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 add_subdirectory(third_party/cJSON)
 
+
+if(ENABLE_GUI AND BOARD STREQUAL "simulator")
+
+    #add_subdirectory(app/gui)
+
+endif()
+
+
+
+
+
 # Firmware Application
 add_executable(firmware
     app/main.c
@@ -150,19 +161,26 @@ target_link_libraries(firmware
     PRIVATE
         freertos_plus_fat
 )
+ 
+if(ENABLE_GUI AND BOARD STREQUAL "simulator0")
 
+ add_subdirectory(app/gui)
+ target_link_libraries(firmware
+        PRIVATE
+            lvgl
 
-
+    )
+endif()
 if(ENABLE_GUI AND BOARD STREQUAL "simulator")
 
     target_sources(firmware
         PRIVATE
-            app/gui/gui.c
+            app/gui0/gui.c
     )
 
     target_include_directories(firmware
         PRIVATE
-            app/gui
+            app/gui0
     )
 
     target_compile_definitions(firmware

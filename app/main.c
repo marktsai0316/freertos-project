@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#if defined(ENABLE_GUI)
+#if defined(ENABLE_GUI) && ENABLE_GUI
 #include "gui.h"
 #endif
 

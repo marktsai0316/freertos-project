@@ -91,3 +91,14 @@ cmake --build build-simulator
 Bounced back by WinPCAP interface: 02:12:00:00:00:01
 [GUI] Counter: 8
 [GUI] Counter: 9
+
+
+Application 不需要知道底層使用 SDL2、SPI LCD 或 RGB LCD。
+
+LVGL 9.x 已經提供 SDL2 Driver，因此 v0.1 不需要自行實作：
+- Display Framebuffer
+- Display Flush Callback
+- Mouse Read Callback
+- SDL Event Polling
+這些功能由 LVGL SDL Driver 處理。
+
