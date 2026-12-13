@@ -171,6 +171,7 @@ if(ENABLE_GUI AND BOARD STREQUAL "simulator0")
 
     )
 endif()
+
 if(ENABLE_GUI AND BOARD STREQUAL "simulator")
 
     target_sources(firmware

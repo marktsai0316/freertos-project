@@ -58,11 +58,32 @@ target_link_libraries(bsp
 )
 
 
-if(ENABLE_GUI)
+if(ENABLE_GUI_GUI)
 
     target_sources(bsp
         PRIVATE
             gui/gui_sdl.c
+    )
+
+    target_link_libraries(bsp
+        PUBLIC
+            lvgl
+            SDL2::SDL2
+    )
+
+endif()
+
+
+if(ENABLE_GUI)
+
+   target_sources(bsp PRIVATE
+        ../common/gui/gui_bsp.c
+        gui/display_sdl.c
+        gui/input_sdl.c
+    )
+
+    target_include_directories(bsp PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include
     )
 
     target_link_libraries(bsp
