@@ -1,0 +1,22 @@
+Storage BSP v0.1	FreeRTOS+FAT + RAM Disk
+Storage BSP v0.2	Windows File-backed Disk
+Storage BSP v0.3	cJSON Config Manager
+Storage BSP v0.4	HTTP Static File Server
+Storage BSP v0.5	Redfish Event Log Service
+Storage BSP v0.6	Firmware Update Storage
+
+#FreeRTOS+FAT 官方已提供 RAM Disk Driver，因此 v0.1 不需要自行實作 Sector Read/Write Driver。
+#FreeRTOS+FAT 使用 FreeRTOS Kernel 的 Thread Local Storage(TLS) 儲存每個 Task 的資訊
+
+cd C:\Users\Mark\freertos-project
+
+git submodule add https://github.com/FreeRTOS/Lab-Project-FreeRTOS-FAT.git FreeRTOS-Plus-FAT
+
+git submodule update --init --recursive
+
+/* Each task has its own array of pointers that can be used as thread local
+ * storage.  configNUM_THREAD_LOCAL_STORAGE_POINTERS set the number of indexes
+ * in the array.  See
+ * https://www.freertos.org/thread-local-storage-pointers.html Defaults to 0 if
+ * left undefined. */
+#define configNUM_THREAD_LOCAL_STORAGE_POINTERS    3

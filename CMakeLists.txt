@@ -37,6 +37,7 @@ set(FREERTOS_PLUS_TCP_NETWORK_IF
 set(FREERTOS_PLUS_TCP_BUFFER_ALLOCATION
     "2" CACHE STRING "" FORCE)
 
+# FreeRTOS TCP/IP
 add_subdirectory(FreeRTOS-Plus-TCP)
 
 if(BOARD STREQUAL "simulator")
@@ -56,6 +57,10 @@ if(BOARD STREQUAL "simulator")
     )
 
 endif()
+
+# FreeRTOS FAT
+include(cmake/freertos_fat.cmake)
+
 
 # Board Support Package
 add_subdirectory(bsp/${BOARD})
@@ -94,4 +99,20 @@ target_link_libraries(firmware PRIVATE
     freertos_plus_tcp
     bsp
     cjson
+)
+
+# FreeRTOS+FAT Storage
+target_sources(firmware
+    PRIVATE
+        app/storage/storage.c
+)
+
+target_include_directories(firmware
+    PRIVATE
+        app/storage
+)
+
+target_link_libraries(firmware
+    PRIVATE
+        freertos_plus_fat
 )

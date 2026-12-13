@@ -377,6 +377,24 @@ static void host_task(void *param)
     vTaskDelete(NULL);
 }
 
+#include "storage.h"
+
+static void storage_task(void *arg)
+{
+    (void)arg;
+
+    if (storage_init() == pdPASS)
+    {
+        storage_self_test();
+    }
+    else
+    {
+        printf("[STORAGE] Initialization failed\n");
+    }
+
+    vTaskDelete(NULL);
+}
+
 int main(void)
 {
     bsp_init();
@@ -402,6 +420,18 @@ int main(void)
             NULL
         ) == pdPASS
     );
+    
+    configASSERT(
+        xTaskCreate(
+            storage_task,
+            "Storage",
+            2048,
+            NULL,
+            2,
+            NULL
+        ) == pdPASS
+    );
+
 /*
     configASSERT(
         xTaskCreate(

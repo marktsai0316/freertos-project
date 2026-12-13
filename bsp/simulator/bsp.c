@@ -35,6 +35,8 @@ void bsp_init(void)
     bsp_mailbox_init();
     bsp_pch_init();
 
+
+    
     bsp_uart_write(
         "[BSP] Simulator BSP v0.3 initialized\n"
     );

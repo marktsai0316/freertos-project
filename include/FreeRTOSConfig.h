@@ -47,3 +47,7 @@
     } while (0)
 
 #endif
+
+
+//for FreeRTOS+FAT Storage Porting
+#define configNUM_THREAD_LOCAL_STORAGE_POINTERS  3
