@@ -26,3 +26,14 @@ USN: uuid:550e8400-e29b-41d4-a716-446655440000::urn:dmtf-org:service:redfish-res
 
 SSDP v0.1
 python tools/ssdp_test.py 192.168.18.200
+
+
+FreeRTOS Simulator
+v0.1 FreeRTOS Kernel + Windows Port
+v0.2 Simulator BSP
+v0.3 FreeRTOS+TCP + Npcap
+v0.4 HTTP Server + cJSON + Redfish
+v0.5 Redfish Systems / Managers / Chassis
+v0.6 Redfish Power Control + Virtual GPIO
+v0.7 HTTPS / TLS / Authentication
+v0.8 Nuvoton NCT6694B BSP 整合（需確認 SDK 與硬體支援）

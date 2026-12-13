@@ -1,0 +1,31 @@
+
+cd C:\Users\Mark\freertos-project
+
+git submodule add https://github.com/FreeRTOS/coreMQTT.git third_party/coreMQTT
+
+git submodule update --init --recursive
+
+
+
+freertos-project/
+├── FreeRTOS-Kernel/
+├── FreeRTOS-Plus-TCP/
+├── third_party/
+│   ├── cJSON/
+│   └── coreMQTT/
+├── app/
+│   ├── network/
+│   ├── http/
+│   ├── redfish/
+│   └── mqtt/
+│       ├── mqtt_client.c
+│       ├── mqtt_client.h
+│       ├── mqtt_transport.c
+│       └── mqtt_transport.h
+├── include/
+│   ├── FreeRTOSConfig.h
+│   ├── FreeRTOSIPConfig.h
+│   └── core_mqtt_config.h
+├── bsp/
+│   └── simulator/
+└── CMakeLists.txt
