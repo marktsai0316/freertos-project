@@ -1,0 +1,5 @@
+#pragma once
+#define GUI_TASK_STACK 4096
+#define GUI_TASK_PRIORITY (tskIDLE_PRIORITY+2)
+#define GUI_REFRESH_MS 5
+#define GUI_EVENT_QUEUE_LEN 32

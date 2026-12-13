@@ -1,0 +1,2 @@
+#include "gui_internal.h"
+lv_obj_t *widget_card_create(lv_obj_t *parent,const char *title,const char *value){lv_obj_t *o=lv_obj_create(parent);lv_obj_set_size(o,LV_PCT(100),LV_SIZE_CONTENT);lv_obj_set_flex_flow(o,LV_FLEX_FLOW_ROW);lv_obj_set_scrollable(o,false);lv_obj_t *t=lv_label_create(o);lv_label_set_text(t,title);lv_obj_set_flex_grow(t,1);lv_obj_t *v=lv_label_create(o);lv_label_set_text(v,value);return v;}
