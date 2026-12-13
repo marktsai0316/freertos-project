@@ -1,0 +1,103 @@
+Storage BSP v0.1	FreeRTOS+FAT + RAM Disk
+Storage BSP v0.2	Windows File-backed Disk
+Storage BSP v0.3	cJSON Config Manager
+Storage BSP v0.4	HTTP Static File Server
+Storage BSP v0.5	Redfish Event Log Service
+Storage BSP v0.6	Firmware Update Storage
+
+#FreeRTOS+FAT 官方已提供 RAM Disk Driver，因此 v0.1 不需要自行實作 Sector Read/Write Driver。
+#FreeRTOS+FAT 使用 FreeRTOS Kernel 的 Thread Local Storage(TLS) 儲存每個 Task 的資訊
+
+cd C:\Users\Mark\freertos-project
+
+git submodule add https://github.com/FreeRTOS/Lab-Project-FreeRTOS-FAT.git FreeRTOS-Plus-FAT
+
+git submodule update --init --recursive
+
+# 修改 include/FreeRTOSConfig.h
+/* Each task has its own array of pointers that can be used as thread local
+ * storage.  configNUM_THREAD_LOCAL_STORAGE_POINTERS set the number of indexes
+ * in the array.  See
+ * https://www.freertos.org/thread-local-storage-pointers.html Defaults to 0 if
+ * left undefined. */
+#define configNUM_THREAD_LOCAL_STORAGE_POINTERS    3
+
+Select-String `
+    -Path .\include\FreeRTOSConfig.h `
+    -Pattern "configNUM_THREAD_LOCAL_STORAGE_POINTERS"
+
+# 修改 include/FreeRTOSFATConfig.h
+
+#define ffconfigCWD_THREAD_LOCAL_INDEX    0
+
+Select-String `
+    -Path .\include\FreeRTOSFATConfig.h `
+    -Pattern "ffconfigCWD_THREAD_LOCAL_INDEX"
+
+
+
+
+
+
+
+# TLS 是 Thread Local Storage（執行緒區域儲存）
+
+FreeRTOS+FAT 使用 Task 私有儲存機制，可以讓不同 Task 擁有各自的：
+- errno：檔案操作錯誤碼。
+- Current Working Directory(CWD)：目前工作目錄。
+- 檔案系統相關的 Task 私有狀態。
+例如 HTTP Task 開啟檔案失敗，不應該影響 Storage Task 的 errno。
+
+/
+├── config/
+│   ├── network.json
+│   ├── system.json
+│   ├── mqtt.json
+│   └── users.json
+├── log/
+│   ├── event.log
+│   ├── sensor.log
+│   └── power.log
+├── www/
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
+├── certs/
+└── firmware/
+    └── update.bin
+
+Application 不需要知道底層使用的是 RAM Disk、SD Card 或 SPI Flash。
+
+# 4M RamDisk FAT filesystem with MBR
+[STORAGE] Initializing RAM Disk
+[STORAGE] RAM Disk mounted at /
+[STORAGE] Capacity: 4194304 bytes
+[STORAGE] Directory initialized
+[STORAGE] Write: {"hostname":"eBMC","version":"0.1"}
+[STORAGE] Read: {"hostname":"eBMC","version":"0.1"}
+[STORAGE] Self-test PASS
+
+[STORAGE] Opened storage.img
+[STORAGE] Mounted /
+[STORAGE] Capacity: 4194304 bytes
+[STORAGE] Boot count: 6 (in /config/boot.txt)
+[STORAGE] Self-test Start (in /config/test.json)
+[STORAGE] Write: {"hostname":"eBMC","version":"0.1"}
+[STORAGE] Read: {"hostname":"eBMC","version":"0.1"}
+[STORAGE] Self-test PASS
+第一次執行會建立：Partition and Format
+4 MiB Disk 使用 FAT16 即可，不需要 FAT32。FreeRTOS+FAT 的標準初始化流程是 Partition → Format → Mount
+
+# 使用 Boot Counter 驗證 Persistent Storage
+in file /config/boot.txt
+
+# RamDisk + ROMDisk + FlashDisk - Multi-Disk Support。
+FreeRTOS-Plus-FAT 的 FF_FS_Add() 支援將不同的 Disk 加入檔案系統路徑。
+ROMDisk 必須拒絕所有底層寫入操作，應用層也應限制為唯讀模式，避免 FAT Cache 產生無法寫回的資料
+Disk	    Mount Point File System 用途
+RAMDisk	    /ram	    FAT	        Runtime Data
+ROMDisk	    /rom	    FAT	        Web UI
+FlashDisk	/flash	    LittleFS	Persistent Config
+EMMCDisk	/emmc	    FAT	        大容量資料
+SDDisk	    /sd	        FAT	        Removable Storage
+USBDisk	    /usb	    FAT	        Firmware Update

@@ -10,11 +10,13 @@
 #include "bsp_i2c.h"
 #include "bsp_flash.h"
 #include "bsp_reg.h"
+#include "network.h" //bsp_network.h
+#include "storage.h" //bsp_storage.h
+
 
 #include <stdio.h>
 #include <string.h>
 
-#include "network.h"
 
 static const char *power_name(
     pch_state_t state)
@@ -378,7 +380,7 @@ static void host_task(void *param)
 }
 
 #include "storage.h"
-
+/*
 static void storage_task(void *arg)
 {
     (void)arg;
@@ -394,6 +396,7 @@ static void storage_task(void *arg)
 
     vTaskDelete(NULL);
 }
+*/
 
 int main(void)
 {
@@ -420,7 +423,7 @@ int main(void)
             NULL
         ) == pdPASS
     );
-    
+extern void storage_task(void *arg);    
     configASSERT(
         xTaskCreate(
             storage_task,
@@ -444,7 +447,8 @@ int main(void)
         ) == pdPASS
     );
 */
-    network_init();
+    //storage_init(); //see app/storage/storage.c
+    network_init(); //see app/network/network.c
 
     vTaskStartScheduler();
 

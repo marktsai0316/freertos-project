@@ -13,10 +13,13 @@ if(BOARD STREQUAL "simulator")
     # Board-specific compile definitions
     add_compile_definitions(BOARD_SIMULATOR=1)
 
-# Todo:elseif(BOARD STREQUAL "stm32")
-# Todo:elseif(BOARD STREQUAL "esp32")
-# Todo:elseif(BOARD STREQUAL "esp8266")
-# Todo:elseif(BOARD STREQUAL "NCT6694B")
+# Todo:esp32,esp8266
+elseif(BOARD STREQUAL "nct6694b")
+    add_compile_definitions(BOARD_NCT6694B=1)
+elseif(BOARD STREQUAL "npcm845")
+    add_compile_definitions(BOARD_NPCM845=1)
+elseif(BOARD STREQUAL "stm32")
+    add_compile_definitions(BOARD_STM32=1)
 else()
 
     message(FATAL_ERROR "Unsupported BOARD: ${BOARD}")

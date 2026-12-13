@@ -1,0 +1,50 @@
+[NET] Network UP
+[NET] IP Address : 192.168.18.200
+[NET] Netmask    : 255.255.255.0
+[NET] Gateway    : 192.168.18.1
+[NET] DNS        : 192.168.18.1
+
+
+npcap + wifi -> DHCP fail
+
+===
+
+The following network interfaces are available:
+
+Interface 1 - rpcap://\Device\NPF_{3E37F74F-2066-42B8-9F17-275A4B030328}
+              (Network adapter 'WAN Miniport (Network Monitor)' on local host)
+
+Interface 2 - rpcap://\Device\NPF_{8F3DC4AC-AFB4-4F32-8358-CF248E34866A}
+              (Network adapter 'WAN Miniport (IPv6)' on local host)
+
+Interface 3 - rpcap://\Device\NPF_{F5C81A13-507A-4F72-B635-BD5D8AAA70B2}
+              (Network adapter 'WAN Miniport (IP)' on local host)
+
+Interface 4 - rpcap://\Device\NPF_{E2D30140-6391-48E0-8796-764910453988}
+              (Network adapter 'Bluetooth Device (Personal Area Network) #2' on local host)
+
+Interface 5 - rpcap://\Device\NPF_{EB6C0C4B-9642-48A4-8A4F-C9A1BE0CE569}
+              (Network adapter 'Intel(R) Wireless-AC 9560 160MHz' on local host)
+
+Interface 6 - rpcap://\Device\NPF_{9959C1C8-F97A-42B6-AF83-8F02D72DC050}
+              (Network adapter 'Microsoft Wi-Fi Direct Virtual Adapter #4' on local host)
+
+Interface 7 - rpcap://\Device\NPF_{B58D6047-0A0E-4A78-9374-48E8E6944E36}
+              (Network adapter 'Microsoft Wi-Fi Direct Virtual Adapter #3' on local host)
+
+Interface 8 - rpcap://\Device\NPF_{2C5121A8-41FE-441F-B072-727A2FCD02AE}
+              (Network adapter 'Hyper-V Virtual Ethernet Adapter' on local host)
+
+Interface 9 - rpcap://\Device\NPF_Loopback
+              (Network adapter 'Adapter for loopback traffic capture' on local host)
+
+Interface 10 - rpcap://\Device\NPF_{686B16B2-9BEE-41A9-9300-F44FFDAA469F}
+              (Network adapter 'Realtek Gaming 2.5GbE Family Controller' on local host)
+
+
+The interface that will be opened is set by "configNETWORK_INTERFACE_TO_USE", which
+should be defined in FreeRTOSConfig.h
+Attempting to open interface number 5.
+Successfully opened interface number 5.
+
+

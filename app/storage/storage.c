@@ -1,33 +1,72 @@
 #include <stdio.h>
-#include <string.h>
+#include <stdint.h>
 
 #include "FreeRTOS.h"
-
-#include "ff_headers.h"
+#include "task.h"
 #include "ff_stdio.h"
 
-#include "bsp_storage.h"
 #include "storage.h"
+#include "bsp_storage.h"
 
-BaseType_t storage_init(void)
+static void storage_create_directories(void)
 {
-    if (bsp_storage_init() != pdPASS)
+    ff_mkdir("/config");
+    ff_mkdir("/log");
+    ff_mkdir("/www");
+    ff_mkdir("/firmware");
+}
+
+static void storage_boot_counter(void)
+{
+    unsigned long count = 0;
+
+    FF_FILE *file;
+    char buffer[64] = { 0 };
+
+    file = ff_fopen("/config/boot.txt", "r");
+
+    if (file != NULL)
     {
-        return pdFAIL;
+        ff_fread(buffer, 1, sizeof(buffer) - 1, file);
+        ff_fclose(file);
+
+        sscanf(buffer, "%lu", &count);
     }
 
-    if (ff_mkdir("/config") != 0 ||
-        ff_mkdir("/log") != 0 ||
-        ff_mkdir("/www") != 0 ||
-        ff_mkdir("/firmware") != 0)
+    count++;
+
+    file = ff_fopen("/config/boot.txt", "w");
+
+    if (file == NULL)
     {
-        printf("[STORAGE] mkdir failed\n");
-        return pdFAIL;
+        printf("[STORAGE] Open boot.txt failed\n");
+        return;
     }
 
-    printf("[STORAGE] Directory initialized\n");
+    int len = snprintf(
+        buffer,
+        sizeof(buffer),
+        "%lu\n",
+        count
+    );
 
-    return pdPASS;
+    size_t written = ff_fwrite(buffer, 1, len, file);
+    int closed = ff_fclose(file);
+
+    if (written != (size_t)len || closed != 0)
+    {
+        printf("[STORAGE] Write failed\n");
+        return;
+    }
+
+    if (bsp_storage_flush() == pdPASS)
+    {
+        printf("[STORAGE] Boot count: %lu (in %s)\n", count, "/config/boot.txt");
+    }
+    else
+    {
+        printf("[STORAGE] Flush failed\n");
+    }
 }
 
 BaseType_t storage_self_test(void)
@@ -42,6 +81,8 @@ BaseType_t storage_self_test(void)
 
     size_t length;
     FF_FILE *fp;
+
+    printf("[STORAGE] Self-test Start (in %s)\n", path);
 
     /* Write file */
 
@@ -104,4 +145,32 @@ BaseType_t storage_self_test(void)
     printf("[STORAGE] Self-test PASS\n");
 
     return pdPASS;
+}
+
+void storage_task(void *arg)
+{
+    (void)arg;
+
+    if (bsp_storage_init() != pdPASS)
+    {
+        printf("[STORAGE] Init failed\n");
+
+        vTaskDelete(NULL);
+        return;
+    }
+
+    storage_create_directories();
+
+    storage_boot_counter();
+    storage_self_test();
+
+    for (;;)
+    {
+        vTaskDelay(pdMS_TO_TICKS(5000));
+
+        if (bsp_storage_flush() != pdPASS)
+        {
+            printf("[STORAGE] Flush failed\n");
+        }
+    }
 }

@@ -10,6 +10,7 @@ cmake -S . -B build-simulator -G Ninja `
 
 cmake --build build-simulator --target clean
 cmake --build build-simulator
+#cmake --build build-simulator --clean-first
 
 .\build-simulator\firmware.exe
 

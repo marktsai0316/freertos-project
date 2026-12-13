@@ -30,6 +30,6 @@
 #define ffconfigPRINTF(X)                   do {} while (0)
 //add mark: 
 #define ffconfigCWD_THREAD_LOCAL_INDEX    0
-#define ffconfigERRNO_THREAD_LOCAL_INDEX  1
+//#define ffconfigERRNO_THREAD_LOCAL_INDEX  1
 
 #endif

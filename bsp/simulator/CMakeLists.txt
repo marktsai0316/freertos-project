@@ -35,10 +35,15 @@ set(FAT_DIR "${PROJECT_SOURCE_DIR}/FreeRTOS-Plus-FAT")
 
 target_sources(bsp
     PRIVATE
-        storage/ramdisk.c
+        #mark: storage/ramdisk.c
         ${FAT_DIR}/portable/common/ff_ramdisk.c
+        storage/filedisk.c
 )
 
+target_link_libraries(bsp PUBLIC
+    freertos_kernel
+    freertos_plus_fat
+)
 target_include_directories(bsp
     PRIVATE
         ${FAT_DIR}/portable/common

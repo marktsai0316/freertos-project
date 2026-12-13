@@ -1,31 +1,6 @@
 https Server + redfish
 
 
-ssdp Server
-SSDP 是基於 UDP Multicast 的應用層協定，主要用於區域網路的裝置自動探索（Device Discovery）。
-
-- SSDP v0.1：UDP Unicast Server
-- SSDP v0.2：Multicast RX / M-SEARCH
-- SSDP v0.3：Redfish Discovery Response
-- SSDP v0.4：NOTIFY Alive / Byebye
-- SSDP v0.5：IGMP Group Membership
-
-PS C:\Users\Mark\freertos-project> python tools/ssdp_test.py 192.168.18.200                            
-Send M-SEARCH to 192.168.18.200:1900
-
-Response from ('192.168.18.200', 1900)
-
-HTTP/1.1 200 OK
-CACHE-CONTROL: max-age=1800
-EXT:
-LOCATION: http://192.168.18.200:8080/redfish/v1/
-SERVER: FreeRTOS UPnP/1.1 BMC/0.1
-ST: urn:dmtf-org:service:redfish-rest:1
-USN: uuid:550e8400-e29b-41d4-a716-446655440000::urn:dmtf-org:service:redfish-rest:1
-
-
-SSDP v0.1
-python tools/ssdp_test.py 192.168.18.200
 
 
 FreeRTOS Simulator
