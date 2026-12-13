@@ -13,9 +13,3 @@ cmake --build build-simulator
 
 .\build-simulator\firmware.exe
 
-====================================================================================
-
-# .sh
-
-
-# .bat

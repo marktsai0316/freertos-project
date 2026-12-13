@@ -1,6 +1,9 @@
+
+#include <stdio.h>
+#include <string.h>
+
 #include "FreeRTOS.h"
 #include "task.h"
-
 #include "FreeRTOS_IP.h"
 #include "FreeRTOS_Sockets.h"
 #include "FreeRTOS_Routing.h"
@@ -8,250 +11,149 @@
 #include "ssdp.h"
 #include "ssdp_config.h"
 
-#include <stdio.h>
-#include <string.h>
-
 static char rx_buffer[SSDP_RX_BUFFER_SIZE];
 static char tx_buffer[SSDP_TX_BUFFER_SIZE];
 
-/*
- * Build SSDP Response.
- */
-static int ssdp_build_response(
-    NetworkEndPoint_t *ep)
+static const char *ssdp_get_target(const char *request)
 {
-    uint32_t ip_address = 0;
-    char ip_string[16];
-
-    FreeRTOS_GetEndPointConfiguration(
-        &ip_address,
-        NULL,
-        NULL,
-        NULL,
-        ep
-    );
-
-    FreeRTOS_inet_ntop(
-        FREERTOS_AF_INET,
-        &ip_address,
-        ip_string,
-        sizeof(ip_string)
-    );
-
-    return snprintf(
-        tx_buffer,
-        sizeof(tx_buffer),
-
-        "HTTP/1.1 200 OK\r\n"
-        "CACHE-CONTROL: max-age=%d\r\n"
-        "EXT:\r\n"
-        "LOCATION: http://%s:%d/redfish/v1/\r\n"
-        "SERVER: %s\r\n"
-        "ST: %s\r\n"
-        "USN: uuid:%s::%s\r\n"
-        "\r\n",
-
-        SSDP_MAX_AGE,
-        ip_string,
-        SSDP_HTTP_PORT,
-        SSDP_SERVER_NAME,
-        SSDP_SERVICE_TYPE,
-        SSDP_UUID,
-        SSDP_SERVICE_TYPE
-    );
-}
-
-/*
- * Check M-SEARCH Request.
- */
-static BaseType_t ssdp_is_search_request(
-    const char *request)
-{
-    if (strncmp(
-            request,
-            "M-SEARCH * HTTP/1.1\r\n",
-            sizeof("M-SEARCH * HTTP/1.1\r\n") - 1
-        ) != 0)
-    {
-        return pdFALSE;
-    }
+    if (strstr(request, "M-SEARCH * HTTP/1.1") == NULL)
+        return NULL;
 
     if (strstr(request, "ssdp:discover") == NULL)
-    {
-        return pdFALSE;
-    }
+        return NULL;
 
-    if (strstr(request, SSDP_SERVICE_TYPE) == NULL &&
-        strstr(request, "ssdp:all") == NULL)
-    {
-        return pdFALSE;
-    }
+    if (strstr(request, "ST: ssdp:all") != NULL)
+        return SSDP_SEARCH_TARGET;
 
-    return pdTRUE;
+    if (strstr(request, "ST: " SSDP_SEARCH_TARGET) != NULL)
+        return SSDP_SEARCH_TARGET;
+
+    return NULL;
 }
 
-/*
- * SSDP UDP Server Task.
- */
 void ssdp_server_task(void *pvParameters)
 {
     NetworkEndPoint_t *ep =
         (NetworkEndPoint_t *)pvParameters;
 
-    struct freertos_sockaddr bind_address = {0};
-    struct freertos_sockaddr client_address = {0};
+    Socket_t sock;
+    struct freertos_sockaddr local_addr = {0};
+    struct freertos_sockaddr remote_addr = {0};
 
-    Socket_t socket;
-
+    socklen_t remote_len;
+    BaseType_t received;
     TickType_t timeout = pdMS_TO_TICKS(1000);
+
+    char ip_string[16];
 
     configASSERT(ep != NULL);
 
+    sock = FreeRTOS_socket(
+        FREERTOS_AF_INET,
+        FREERTOS_SOCK_DGRAM,
+        FREERTOS_IPPROTO_UDP
+    );
+
+    if (sock == FREERTOS_INVALID_SOCKET)
+    {
+        printf("[SSDP] Socket failed\n");
+        vTaskDelete(NULL);
+        return;
+    }
+
+    local_addr.sin_family = FREERTOS_AF_INET;
+    local_addr.sin_port = FreeRTOS_htons(SSDP_PORT);
+    local_addr.sin_address.ulIP_IPv4 = 0;
+
+    FreeRTOS_setsockopt(
+        sock,
+        0,
+        FREERTOS_SO_RCVTIMEO,
+        &timeout,
+        sizeof(timeout)
+    );
+
+    if (FreeRTOS_bind(
+            sock,
+            &local_addr,
+            sizeof(local_addr)) != 0)
+    {
+        printf("[SSDP] Bind failed\n");
+
+        FreeRTOS_closesocket(sock);
+        vTaskDelete(NULL);
+        return;
+    }
+
+    printf("[SSDP] v0.2 started\n");
+    printf("[SSDP] UDP port %d\n", SSDP_PORT);
+    printf("[SSDP] Multicast %s\n", SSDP_MULTICAST_IP);
+
     for (;;)
     {
-        /*
-         * Wait for network.
-         */
-        while (FreeRTOS_IsEndPointUp(ep) == pdFALSE)
-        {
-            vTaskDelay(pdMS_TO_TICKS(1000));
-        }
+        remote_len = sizeof(remote_addr);
 
-        /*
-         * Create UDP socket.
-         */
-        socket = FreeRTOS_socket(
-            FREERTOS_AF_INET,
-            FREERTOS_SOCK_DGRAM,
-            FREERTOS_IPPROTO_UDP
-        );
-
-        if (socket == FREERTOS_INVALID_SOCKET)
-        {
-            printf("[SSDP] Socket create failed\n");
-
-            vTaskDelay(pdMS_TO_TICKS(1000));
-            continue;
-        }
-
-        FreeRTOS_setsockopt(
-            socket,
+        received = FreeRTOS_recvfrom(
+            sock,
+            rx_buffer,
+            sizeof(rx_buffer) - 1,
             0,
-            FREERTOS_SO_RCVTIMEO,
-            &timeout,
-            sizeof(timeout)
+            &remote_addr,
+            &remote_len
         );
 
-        FreeRTOS_setsockopt(
-            socket,
-            0,
-            FREERTOS_SO_SNDTIMEO,
-            &timeout,
-            sizeof(timeout)
-        );
-
-        /*
-         * Bind UDP Port 1900.
-         */
-        bind_address.sin_family = FREERTOS_AF_INET;
-        bind_address.sin_port =
-            FreeRTOS_htons(SSDP_PORT);
-
-        bind_address.sin_address.ulIP_IPv4 = 0;
-
-        if (FreeRTOS_bind(
-                socket,
-                &bind_address,
-                sizeof(bind_address)
-            ) != 0)
-        {
-            printf("[SSDP] Bind failed\n");
-
-            FreeRTOS_closesocket(socket);
-
-            vTaskDelay(pdMS_TO_TICKS(1000));
+        if (received <= 0)
             continue;
-        }
 
-        printf(
-            "[SSDP] Server UDP port %d\n",
-            SSDP_PORT
+        rx_buffer[received] = '\0';
+
+        const char *target =
+            ssdp_get_target(rx_buffer);
+
+        if (target == NULL)
+            continue;
+
+        FreeRTOS_inet_ntoa(
+            ep->ipv4_settings.ulIPAddress,
+            ip_string
         );
 
-        /*
-         * Receive SSDP Request.
-         */
-        while (FreeRTOS_IsEndPointUp(ep) != pdFALSE)
-        {
-            socklen_t client_length =
-                sizeof(client_address);
+        int length = snprintf(
+            tx_buffer,
+            sizeof(tx_buffer),
 
-            int32_t received = FreeRTOS_recvfrom(
-                socket,
-                rx_buffer,
-                sizeof(rx_buffer) - 1,
-                0,
-                &client_address,
-                &client_length
-            );
+            "HTTP/1.1 200 OK\r\n"
+            "CACHE-CONTROL: max-age=%d\r\n"
+            "EXT:\r\n"
+            "LOCATION: http://%s:%d/redfish/v1/\r\n"
+            "SERVER: %s\r\n"
+            "ST: %s\r\n"
+            "USN: %s::%s\r\n"
+            "\r\n",
 
-            if (received <= 0)
-            {
-                continue;
-            }
+            SSDP_MAX_AGE,
+            ip_string,
+            SSDP_HTTP_PORT,
+            SSDP_SERVER_NAME,
+            target,
+            SSDP_UUID,
+            target
+        );
 
-            rx_buffer[received] = '\0';
+        if (length <= 0 ||
+            length >= sizeof(tx_buffer))
+            continue;
 
-            printf(
-                "[SSDP] RX %ld bytes\n",
-                (long)received
-            );
+        BaseType_t sent = FreeRTOS_sendto(
+            sock,
+            tx_buffer,
+            length,
+            0,
+            &remote_addr,
+            remote_len
+        );
 
-            if (ssdp_is_search_request(rx_buffer)
-                == pdFALSE)
-            {
-                continue;
-            }
-
-            printf("[SSDP] M-SEARCH received\n");
-
-            int response_length =
-                ssdp_build_response(ep);
-
-            if (response_length <= 0 ||
-                response_length >=
-                    (int)sizeof(tx_buffer))
-            {
-                continue;
-            }
-
-            /*
-             * Reply to client IP and source port.
-             */
-            int32_t sent = FreeRTOS_sendto(
-                socket,
-                tx_buffer,
-                (size_t)response_length,
-                0,
-                &client_address,
-                sizeof(client_address)
-            );
-
-            if (sent == response_length)
-            {
-                printf(
-                    "[SSDP] TX %ld bytes\n",
-                    (long)sent
-                );
-            }
-            else
-            {
-                printf("[SSDP] Send failed\n");
-            }
-        }
-
-        FreeRTOS_closesocket(socket);
-
-        printf("[SSDP] Network down\n");
+        printf("[SSDP] Response: %ld bytes\n",
+               (long)sent);
     }
 }
