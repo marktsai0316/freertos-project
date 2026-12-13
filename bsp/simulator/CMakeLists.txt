@@ -58,7 +58,7 @@ target_link_libraries(bsp
 )
 
 
-if(ENABLE_GUI_GUI)
+if(ENABLE_GUI_OLD)
 
     target_sources(bsp
         PRIVATE

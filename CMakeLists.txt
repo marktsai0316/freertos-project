@@ -66,26 +66,26 @@ include(cmake/freertos_fat.cmake)
 # ==========================================
 option(ENABLE_GUI "Enable GUI support" ON)
 
-if(ENABLE_GUI AND BOARD STREQUAL "simulator")
-
-    find_package(SDL2 CONFIG REQUIRED)
-
+if(ENABLE_GUI)
+    if(BOARD STREQUAL "simulator")
+        find_package(SDL2 CONFIG REQUIRED)
+    endif()
     set(LV_CONF_PATH
         "${CMAKE_CURRENT_SOURCE_DIR}/include/lv_conf.h"
         CACHE STRING "LVGL config file" FORCE
     )
 
-    set(LV_CONF_INCLUDE_SIMPLE ON
-        CACHE BOOL "" FORCE
-    )
+    #set(LV_CONF_INCLUDE_SIMPLE ON
+    #    CACHE BOOL "" FORCE
+    #)
 
-    set(LV_CONF_BUILD_DISABLE_EXAMPLES ON
-        CACHE BOOL "" FORCE
-    )
+    #set(LV_CONF_BUILD_DISABLE_EXAMPLES ON
+    #    CACHE BOOL "" FORCE
+    #)
 
-    set(LV_CONF_BUILD_DISABLE_DEMOS ON
-        CACHE BOOL "" FORCE
-    )
+    #set(LV_CONF_BUILD_DISABLE_DEMOS ON
+    #    CACHE BOOL "" FORCE
+    #)
 
     add_subdirectory(third_party/lvgl)
 
@@ -162,18 +162,21 @@ target_link_libraries(firmware
         freertos_plus_fat
 )
  
-if(ENABLE_GUI AND BOARD STREQUAL "simulator0")
 
- add_subdirectory(app/gui)
- target_link_libraries(firmware
-        PRIVATE
-            lvgl
+if(ENABLE_GUI_9)
 
+    #gui1 + lvgl + bsp_display
+    add_subdirectory(app/gui)
+
+    target_compile_definitions(firmware PRIVATE
+
+        ENABLE_GUI=1
     )
+
 endif()
 
 if(ENABLE_GUI AND BOARD STREQUAL "simulator")
-
+    #gui0 + lvgl + sdl2
     target_sources(firmware
         PRIVATE
             app/gui0/gui.c
