@@ -1,0 +1,5 @@
+todo:
+NCT6694B
+esp32
+esp8266
+simulator
