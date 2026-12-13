@@ -17,6 +17,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#if defined(ENABLE_GUI)
+#include "gui.h"
+#endif
 
 static const char *power_name(
     pch_state_t state)
@@ -450,6 +453,19 @@ extern void storage_task(void *arg);
     //storage_init(); //see app/storage/storage.c
     network_init(); //see app/network/network.c
 
+#if defined(ENABLE_GUI)
+    if (xTaskCreate(
+            gui_task,
+            "GUI",
+            4096,
+            NULL,
+            2,
+            NULL
+        ) != pdPASS)
+    {
+        printf("[MAIN] GUI Task create failed\n");
+    }
+#endif
     vTaskStartScheduler();
 
     return 1;

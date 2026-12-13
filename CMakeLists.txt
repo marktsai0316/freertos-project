@@ -61,6 +61,40 @@ endif()
 # FreeRTOS FAT
 include(cmake/freertos_fat.cmake)
 
+# ==========================================
+# GUI Configuration
+# ==========================================
+option(ENABLE_GUI "Enable GUI support" ON)
+
+if(ENABLE_GUI AND BOARD STREQUAL "simulator")
+
+    find_package(SDL2 CONFIG REQUIRED)
+
+    set(LV_CONF_PATH
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/lv_conf.h"
+        CACHE STRING "LVGL config file" FORCE
+    )
+
+    set(LV_CONF_INCLUDE_SIMPLE ON
+        CACHE BOOL "" FORCE
+    )
+
+    set(LV_CONF_BUILD_DISABLE_EXAMPLES ON
+        CACHE BOOL "" FORCE
+    )
+
+    set(LV_CONF_BUILD_DISABLE_DEMOS ON
+        CACHE BOOL "" FORCE
+    )
+
+    add_subdirectory(third_party/lvgl)
+
+    target_link_libraries(lvgl
+        PUBLIC
+            SDL2::SDL2
+    )
+
+endif()
 
 # Board Support Package
 add_subdirectory(bsp/${BOARD})
@@ -116,3 +150,29 @@ target_link_libraries(firmware
     PRIVATE
         freertos_plus_fat
 )
+
+
+
+if(ENABLE_GUI AND BOARD STREQUAL "simulator")
+
+    target_sources(firmware
+        PRIVATE
+            app/gui/gui.c
+    )
+
+    target_include_directories(firmware
+        PRIVATE
+            app/gui
+    )
+
+    target_compile_definitions(firmware
+        PRIVATE
+            ENABLE_GUI=1
+    )
+
+    target_link_libraries(firmware
+        PRIVATE
+            lvgl
+    )
+
+endif()

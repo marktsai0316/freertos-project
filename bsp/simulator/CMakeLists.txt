@@ -56,3 +56,19 @@ target_link_libraries(bsp
     PUBLIC
         freertos_plus_fat
 )
+
+
+if(ENABLE_GUI)
+
+    target_sources(bsp
+        PRIVATE
+            gui/gui_sdl.c
+    )
+
+    target_link_libraries(bsp
+        PUBLIC
+            lvgl
+            SDL2::SDL2
+    )
+
+endif()

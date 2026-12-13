@@ -1,0 +1,93 @@
+v9.6.0（發布於 2026 年 9 月 16 日），官方定位為 v9 系列的最終穩定版。你可以在 lvgl/lvgl Releases 取得原始碼與相關工具。
+
+
+
+你目前使用的是 MSYS2 UCRT64 + GCC + Ninja 環境，建議直接透過 MSYS2 安裝 SDL2。
+
+
+Windows Simulator + GCC + CMake + Ninja 專案,安裝 SDL2
+
+PS C:\Users\Mark\freertos-project> git -C third_party/lvgl describe        
+v9.3.0-2107-g2edd0e5ab
+
+
+
+& C:\msys64\usr\bin\bash.exe -lc "pacman -S --needed --noconfirm mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-SDL2"
+
+cmake -S . -B build-simulator `
+    -G Ninja `
+    -DBOARD=simulator `
+    -DENABLE_GUI=ON `
+    -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64
+Step:
+LVGL 已經被 CMake 正確找到，但是缺少 lv_conf.h 設定檔    
+C:\Users\Mark\freertos-project\lv_conf.h
+
+Copy-Item third_party/lvgl/lv_conf_template.h lv_conf.h
+
+#if 0 /* Set it to "1" to enable content */
+
+step:
+1. 修改根目錄 CMakeLists.txt
+find_package(SDL2) 必須在 add_subdirectory(bsp/simulator) 之前執行。
+if(ENABLE_GUI)
+    if(BOARD STREQUAL "simulator")
+        find_package(SDL2 REQUIRED CONFIG)
+    endif()
+
+    add_subdirectory(third_party/lvgl)
+endif()
+
+add_subdirectory(bsp/${BOARD})
+
+step:
+
+/** Montserrat 24 */
+#define LV_FONT_MONTSERRAT_24 1
+
+step:
+#define LV_USE_SDL 1
+
+step
+166 |     #warning LV_COLOR_DEPTH is deprecated and will be removed in a future release. Define LV_COLOR_FORMAT_DEFAULT instead
+ #warning LV_COLOR_DEPTH is deprecated and will be removed in a future release. Define LV_COLOR_FORMAT_DEFAULT instead 
+/*
+ * LV_COLOR_DEPTH was replaced by LV_COLOR_FORMAT_DEFAULT.
+ * Derive LV_COLOR_FORMAT_DEFAULT from it here
+ * TODO: Remove this for v10.
+ */
+  #define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_XRGB8888
+==========================================================================
+變數	用途
+CMAKE_PREFIX_PATH	通用套件安裝根目錄
+CMAKE_MODULE_PATH	自訂 CMake Module，例如 FindSDL2.cmake
+CMAKE_LIBRARY_PATH	Library 搜尋目錄
+
+
+cmake -S . -B build-simulator `
+     -G Ninja `
+     -DBOARD=simulator `
+     -DCMAKE_PREFIX_PATH=C:/SDK/Npcap `
+     -DPCAP_INCLUDE_DIR:PATH=C:/SDK/Npcap/Include `
+     -DPCAP_LIBRARY:FILEPATH=C:/SDK/Npcap/Lib/x64/wpcap.lib `
+     -DENABLE_GUI=ON `
+     -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64
+
+cmake --build build-simulator 
+
+.\build-simulator\firmware.exe   
+
+
+[GUI BSP] Display: 800x480
+[GUI BSP] Init OK
+[GUI] Screen created
+[GUI] Counter: 1
+[GUI] Counter: 2
+[GUI] Counter: 3
+[GUI] Counter: 4
+[GUI] Counter: 5
+[GUI] Counter: 6
+[GUI] Counter: 7
+Bounced back by WinPCAP interface: 02:12:00:00:00:01
+[GUI] Counter: 8
+[GUI] Counter: 9
