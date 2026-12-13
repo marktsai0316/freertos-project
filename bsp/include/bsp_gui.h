@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+#define BSP_GUI_WIDTH   800
+#define BSP_GUI_HEIGHT  480
+
 int bsp_gui_init(void);
 
 void bsp_gui_deinit(void);
