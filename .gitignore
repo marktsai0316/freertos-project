@@ -25,4 +25,4 @@ CMakeCache.txt
 *.pem
 storage.img
 
-!dist/
+!dist/firmware/
