@@ -20,4 +20,7 @@ target_include_directories(firmware PRIVATE
 
 target_link_libraries(firmware PRIVATE
     lvgl
+    lvgl_examples
+    lvgl_demos
+
 )

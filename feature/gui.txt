@@ -144,3 +144,27 @@ C:/Users/Mark/freertos-project/app/gui/gui.c:138:5: error: implicit declaration 
 
 /** Widgets demo */
 #define LV_USE_DEMO_WIDGETS 1
+
+# LVGL demo
+lv_demos_create() 是 LVGL 提供的統一 Demo 啟動介面，可以透過字串參數選擇要執行的 Demo，不需要分別呼叫 lv_demo_widgets()、lv_demo_benchmark() 等函式。
+GitHub+1
+static void gui_create_demo(void)
+{
+    char * args[] = {"music"};
+
+    if (!lv_demos_create(args, 1)) {
+        lv_demos_show_help();
+    }
+}
+Demo 名稱	lv_conf.h 設定
+widgets	LV_USE_DEMO_WIDGETS
+benchmark	LV_USE_DEMO_BENCHMARK
+stress	LV_USE_DEMO_STRESS
+music	LV_USE_DEMO_MUSIC
+keypad_encoder	LV_USE_DEMO_KEYPAD_AND_ENCODER
+render	LV_USE_DEMO_RENDER
+vector_graphic	LV_USE_DEMO_VECTOR_GRAPHIC
+gltf	LV_USE_DEMO_GLTF
+
+
+

@@ -75,18 +75,19 @@ if(ENABLE_GUI)
         CACHE STRING "LVGL config file" FORCE
     )
 
-    #set(LV_CONF_INCLUDE_SIMPLE ON
-    #    CACHE BOOL "" FORCE
-    #)
+    set(LV_CONF_INCLUDE_SIMPLE ON
+        CACHE BOOL "" FORCE
+    )
 
-    #set(LV_CONF_BUILD_DISABLE_EXAMPLES ON
-    #    CACHE BOOL "" FORCE
-    #)
+    set(LV_CONF_BUILD_DISABLE_EXAMPLES ON
+        CACHE BOOL "" FORCE
+    )
 
-    #set(LV_CONF_BUILD_DISABLE_DEMOS ON
-    #    CACHE BOOL "" FORCE
-    #)
-
+    set(LV_CONF_BUILD_DISABLE_DEMOS ON
+        CACHE BOOL "" FORCE
+    )
+    set(CONFIG_LV_BUILD_DEMOS ON)
+    
     add_subdirectory(third_party/lvgl)
 
     target_link_libraries(lvgl
@@ -195,8 +196,8 @@ if(ENABLE_GUI_9 AND BOARD STREQUAL "simulator0")
     target_link_libraries(firmware
         PRIVATE
             lvgl
-           # lvgl_examples
-           # lvgl_demos
+            lvgl_examples
+            lvgl_demos
     )
 
 endif()

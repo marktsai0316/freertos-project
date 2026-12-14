@@ -31,6 +31,30 @@ static void button_event_cb(lv_event_t *event)
     }
 }
 
+static void gui_create_example(void)
+{
+/*
+#define lv_example_get_started_1       lv_example_get_started_hello_world
+#define lv_example_get_started_2       lv_example_get_started_button
+#define lv_example_get_started_3       lv_example_get_started_slider
+#define lv_example_get_started_4       lv_example_get_started_styles
+*/
+    lv_example_get_started_1();
+    lv_example_get_started_2();
+    lv_example_get_started_3();
+    lv_example_get_started_4();
+
+}
+
+static void gui_create_demo(void)
+{
+    char * args[] = {"music"};
+
+   // if (!lv_demos_create(args, 1)) {
+   //     lv_demos_show_help();
+   // }
+    lv_demos_show_help();
+}
 static void gui_create_screen(void)
 {
     lv_obj_t *screen = lv_screen_active();
@@ -118,6 +142,18 @@ static void gui_create_screen(void)
 
     lv_obj_center(label);
 }
+
+void lv_example_get_started_hello_world_mark(void)
+{
+    lv_obj_t * screen = lv_screen_active();
+    lv_obj_set_style_bg_color(screen, lv_color_hex(0x003a57), 0);
+    lv_obj_set_style_text_color(screen, lv_color_hex(0xffffff), 0);
+
+    lv_obj_t * label = lv_label_create(screen);
+    lv_obj_set_align(label, LV_ALIGN_CENTER);
+    lv_label_set_text(label, "Hello world");
+}
+
 void gui_task(void *arg)
 {
     (void)arg;
@@ -134,11 +170,17 @@ void gui_task(void *arg)
         return;
     }
 
+    gui_create_example();
     gui_create_screen();
+    gui_create_demo();
 //    lv_demo_widgets();
 //lv_demo_benchmark();
 //lv_demo_music();
 //lv_example_button_1();
+//lv_example_button_2();
+//lv_example_get_started_1();
+//extern void lv_example_get_started_hello_world(void);
+//lv_example_get_started_hello_world_mark();
 
     printf("[GUI] Screen created\n");
 
