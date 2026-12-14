@@ -7,7 +7,7 @@ static lv_indev_t *keyboard = NULL;
 
 static lv_group_t *keyboard_group = NULL;
 
-int bsp_input_init(lv_display_t *display)
+int bsp_input_init(lv_display_t *display) //綁定顯示器
 {
     if (display == NULL)
     {
