@@ -56,8 +56,8 @@
 
 #if LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN
 /** Size of the pool `lv_malloc()` allocates from. Needs to be at least 2kB (2048). */
-#define LV_MEM_SIZE 65536
-
+//#define LV_MEM_SIZE 65536
+#define LV_MEM_SIZE (2 * 1024 * 1024U)
 /** Place the pool at a fixed address instead of allocating it as a normal array.
  *  0: unused.
  */
@@ -785,7 +785,7 @@
  *============================================================================*/
 
 /** Logging */
-#define LV_USE_LOG 0
+#define LV_USE_LOG 1
 
 #if LV_USE_LOG
 /** Default log verbosity
@@ -800,7 +800,7 @@
 #define LV_LOG_LEVEL LV_LOG_LEVEL_WARN
 
 /** If not set, the user needs to register a callback with lv_log_register_print_cb(). */
-#define LV_LOG_PRINTF 0
+#define LV_LOG_PRINTF 1
 
 /** Add a timestamp to each log */
 #define LV_LOG_USE_TIMESTAMP 1
@@ -1008,13 +1008,13 @@
 #define LV_FONT_MONTSERRAT_14 1
 
 /** Montserrat 16 */
-#define LV_FONT_MONTSERRAT_16 0
+#define LV_FONT_MONTSERRAT_16 1
 
 /** Montserrat 18 */
 #define LV_FONT_MONTSERRAT_18 0
 
 /** Montserrat 20 */
-#define LV_FONT_MONTSERRAT_20 0
+#define LV_FONT_MONTSERRAT_20 1
 
 /** Montserrat 22 */
 #define LV_FONT_MONTSERRAT_22 0
@@ -1023,7 +1023,7 @@
 #define LV_FONT_MONTSERRAT_24 1
 
 /** Montserrat 26 */
-#define LV_FONT_MONTSERRAT_26 0
+#define LV_FONT_MONTSERRAT_26 1
 
 /** Montserrat 28 */
 #define LV_FONT_MONTSERRAT_28 0
@@ -2483,7 +2483,7 @@
  *
  *  Enable: LV_FONT_MONTSERRAT_14, LV_FONT_MONTSERRAT_20, LV_FONT_MONTSERRAT_24, LV_FONT_MONTSERRAT_26, LV_USE_DEMO_WIDGETS
  */
-#define LV_USE_DEMO_BENCHMARK 0
+#define LV_USE_DEMO_BENCHMARK 1
 
 #if LV_USE_DEMO_BENCHMARK
 /** Use the demo's own Montserrat fonts with aligned glyph bitmaps instead
@@ -2495,15 +2495,15 @@
 
 #if LV_USE_GLTF
 /** glTF demo */
-#define LV_USE_DEMO_GLTF 0
+#define LV_USE_DEMO_GLTF 1
 
 #endif /*LV_USE_GLTF*/
 
 /** Keypad and encoder demo */
-#define LV_USE_DEMO_KEYPAD_AND_ENCODER 0
+#define LV_USE_DEMO_KEYPAD_AND_ENCODER 1
 
 /** Music player demo */
-#define LV_USE_DEMO_MUSIC 0
+#define LV_USE_DEMO_MUSIC 1
 
 #if LV_USE_DEMO_MUSIC
 /** Square layout */
@@ -2528,10 +2528,10 @@
  *
  *  Enable: LV_USE_GRID
  */
-#define LV_USE_DEMO_RENDER 0
+#define LV_USE_DEMO_RENDER 1
 
 /** Stress demo */
-#define LV_USE_DEMO_STRESS 0
+#define LV_USE_DEMO_STRESS 1
 
 /** Vector graphic demo
  *
@@ -2543,16 +2543,16 @@
 #define LV_USE_DEMO_WIDGETS 1
 
 /** Flex layout demo */
-#define LV_USE_DEMO_FLEX_LAYOUT 0
+#define LV_USE_DEMO_FLEX_LAYOUT 1
 
 /** Multi-language demo */
-#define LV_USE_DEMO_MULTILANG 0
+#define LV_USE_DEMO_MULTILANG 1
 
 /** Smartwatch demo */
 #define LV_USE_DEMO_SMARTWATCH 0
 
 /** E-bike demo */
-#define LV_USE_DEMO_EBIKE 0
+#define LV_USE_DEMO_EBIKE 1
 
 #if LV_USE_DEMO_EBIKE
 /** Portrait layout */

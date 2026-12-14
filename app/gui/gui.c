@@ -10,6 +10,10 @@
 #include "lvgl.h"
 #include "examples/lv_examples.h"
 #include "demos/lv_demos.h"
+//#if LV_USE_DEMO_WIDGETS
+//#include "widgets/lv_demo_widgets.h"
+//#endif
+
 
 static lv_obj_t *counter_label;
 static uint32_t counter = 0;
@@ -30,7 +34,7 @@ static void button_event_cb(lv_event_t *event)
                (unsigned long)counter);
     }
 }
-
+//TODO: 
 static void gui_create_example(void)
 {
 /*
@@ -45,15 +49,49 @@ static void gui_create_example(void)
     lv_example_get_started_4();
 
 }
+//TODO: 
+static void gui_create_demo0(void)
+{
+    //widgets
+    void lv_demo_widgets(void);
+    //lv_demo_widgets();
+    //benchmark
+    void lv_demo_benchmark(void);
+    //lv_demo_benchmark();
+    //stress
+    void lv_demo_stress(void);
+    //lv_demo_stress();
+    //music
+    void lv_demo_music(void);
+    //lv_demo_music();
+    //keypad_encoder
+    void lv_demo_keypad_encoder(void);
+    //lv_demo_keypad_encoder();
+    //vector_graphic_buffered
+    void lv_demo_vector_graphic_buffered(void);
+    //lv_demo_vector_graphic_buffered();
+    //lv_demo_vector_graphic_not_buffered();
+    //render
+    void lv_demo_render(void);
+    //lv_demo_render();
+    //glTF
+    void lv_demo_gltf(void);
+    //lv_demo_gltf();
 
+   
+}
 static void gui_create_demo(void)
 {
-    char * args[] = {"music"};
-
-   // if (!lv_demos_create(args, 1)) {
-   //     lv_demos_show_help();
-   // }
-    lv_demos_show_help();
+    //widgets
+    //benchmark
+    char * args[] = {"benchmark"};
+    printf("[GUI] Creating demo\n");
+    if (!lv_demos_create(args, 1)) {
+        printf("[GUI] Failed to create demo\n");
+        lv_demos_show_help();
+    }
+    printf("[GUI] Demo created\n");
+   // lv_demos_show_help();
 }
 static void gui_create_screen(void)
 {
@@ -169,9 +207,9 @@ void gui_task(void *arg)
         vTaskDelete(NULL);
         return;
     }
-
-    gui_create_example();
-    gui_create_screen();
+//TODO: 
+    //gui_create_example();
+    //gui_create_screen();
     gui_create_demo();
 //    lv_demo_widgets();
 //lv_demo_benchmark();

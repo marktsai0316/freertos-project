@@ -167,4 +167,26 @@ vector_graphic	LV_USE_DEMO_VECTOR_GRAPHIC
 gltf	LV_USE_DEMO_GLTF
 
 
+================================================================================
+# DEMOs有問題,原因不明
 
+#define LV_FONT_MONTSERRAT_14 1
+#define LV_FONT_MONTSERRAT_16 1
+#define LV_FONT_MONTSERRAT_20 1
+#define LV_FONT_MONTSERRAT_24 1
+
+#define LV_FONT_DEFAULT &lv_font_montserrat_14
+
+#define LV_USE_STDLIB_MALLOC LV_STDLIB_BUILTIN
+如果使用 LVGL 內建的記憶體管理器，增加 LV_MEM_SIZE：
+#define LV_MEM_SIZE (2 * 1024 * 1024U)
+#define LV_MEM_POOL_EXPAND_SIZE 0
+#define LV_MEM_ADR 0
+=================================================================
+#啟用 LVGL Debug Log
+
+#define LV_USE_LOG 1
+
+#define LV_LOG_LEVEL LV_LOG_LEVEL_TRACE
+
+#define LV_LOG_PRINTF 1

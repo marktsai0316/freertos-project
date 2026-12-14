@@ -64,7 +64,7 @@ include(cmake/freertos_fat.cmake)
 # ==========================================
 # GUI Configuration
 # ==========================================
-option(ENABLE_GUI "Enable GUI support" ON)
+#option(ENABLE_GUI "Enable GUI support" OFF)
 
 if(ENABLE_GUI)
     if(BOARD STREQUAL "simulator")

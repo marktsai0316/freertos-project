@@ -1,0 +1,63 @@
+
+Get-ChildItem third_party/lvgl/demos -Recurse -Filter "*.h" |
+    Select-String "lv_demo_.*\("
+
+    不同 LVGL 版本的 Demo 函式及參數可能不同，部分新版 Demo 已移至獨立的 lv_demos repository。
+GitHub+2
+
+
+https://github.com/lvgl/lvgl
+https://github.com/lvgl/lv_demos?utm_source=chatgpt.com
+
+Demo	啟用設定（lv_conf.h）	            功能
+eBike	LV_USE_DEMO_EBIKE	                電動自行車儀表板
+Flex Layout	LV_USE_DEMO_FLEX_LAYOUT	Flex    排版展示
+High Resolution	LV_USE_DEMO_HIGH_RES	    高解析度 GUI 展示
+Multilang	LV_USE_DEMO_MULTILANG	    多國語言切換
+Scroll	LV_USE_DEMO_SCROLL	            捲動效果展示
+Smartwatch	LV_USE_DEMO_SMARTWATCH	    智慧手錶 UI
+Transform	LV_USE_DEMO_TRANSFORM	    圖形變換展示
+
+
+cd C:\Users\Mark\freertos-project
+git submodule add https://github.com/lvgl/lv_demos.git third_party/lv_demos
+git submodule update --init --recursive
+
+
+# 修改 lv_conf.h
+#define LV_BUILD_EXAMPLES 1
+#define LV_BUILD_DEMOS    1
+
+/* Extended demos */
+#define LV_USE_DEMO_EBIKE       0
+#define LV_USE_DEMO_FLEX_LAYOUT 0
+#define LV_USE_DEMO_HIGH_RES    0
+#define LV_USE_DEMO_MULTILANG   0
+#define LV_USE_DEMO_SCROLL      1
+#define LV_USE_DEMO_SMARTWATCH  0
+#define LV_USE_DEMO_TRANSFORM   0
+
+Demo	函式名稱	功能
+Widgets	lv_demo_widgets	完整 GUI 元件展示
+Benchmark	lv_demo_benchmark	FPS、繪圖效能測試
+Stress	lv_demo_stress	記憶體及穩定性壓力測試
+Music	lv_demo_music	音樂播放器介面
+Keypad	lv_demo_keypad_encoder	鍵盤及旋鈕操作
+Render	lv_demo_render	繪圖及渲染測試
+Vector Graphic	lv_demo_vector_graphic	向量圖形展示
+glTF	lv_demo_gltf	3D 模型展示
+
+Flex Layout	lv_demo_flex_layout	Flex 排版展示
+Multilang	lv_demo_multilang	多國語言展示
+Smartwatch	lv_demo_smartwatch	智慧手錶介面
+E-bike	lv_demo_ebike	電動自行車儀表板
+
+
+
+#啟用 LVGL Debug Log
+
+#define LV_USE_LOG 1
+
+#define LV_LOG_LEVEL LV_LOG_LEVEL_TRACE
+
+#define LV_LOG_PRINTF 1
