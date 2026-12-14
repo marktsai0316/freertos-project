@@ -84,7 +84,7 @@ static void gui_create_demo(void)
 {
     //widgets
     //benchmark
-    char * args[] = {"benchmark"};
+    char * args[] = {"widgets"};
     printf("[GUI] Creating demo\n");
     if (!lv_demos_create(args, 1)) {
         printf("[GUI] Failed to create demo\n");
