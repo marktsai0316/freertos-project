@@ -1,0 +1,4 @@
+sdl2.dll
+
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+.\build-simulator\firmware.exe 

@@ -24,3 +24,5 @@ CMakeCache.txt
 *.key
 *.pem
 storage.img
+
+!dist/

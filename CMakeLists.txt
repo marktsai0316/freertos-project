@@ -195,8 +195,23 @@ if(ENABLE_GUI_9 AND BOARD STREQUAL "simulator0")
     target_link_libraries(firmware
         PRIVATE
             lvgl
-            lvgl_examples
-            lvgl_demos
+           # lvgl_examples
+           # lvgl_demos
     )
+
+endif()
+
+#CMake 自動複製 sdl2.dll
+if(BOARD STREQUAL "simulator" AND ENABLE_GUI)
+
+    if(WIN32)
+        add_custom_command(
+            TARGET firmware POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "$<TARGET_FILE:SDL2::SDL2>"
+                "$<TARGET_FILE_DIR:firmware>"
+            COMMENT "Copying SDL2 runtime DLL"
+        )
+    endif()
 
 endif()

@@ -134,11 +134,11 @@ void gui_task(void *arg)
         return;
     }
 
-    //gui_create_screen();
+    gui_create_screen();
 //    lv_demo_widgets();
 //lv_demo_benchmark();
 //lv_demo_music();
-lv_example_button_1();
+//lv_example_button_1();
 
     printf("[GUI] Screen created\n");
 
