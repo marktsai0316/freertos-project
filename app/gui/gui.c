@@ -7,6 +7,9 @@
 #include "lvgl.h"
 #include "bsp_gui.h"
 #include "gui.h"
+#include "lvgl.h"
+#include "examples/lv_examples.h"
+#include "demos/lv_demos.h"
 
 static lv_obj_t *counter_label;
 static uint32_t counter = 0;
@@ -131,7 +134,11 @@ void gui_task(void *arg)
         return;
     }
 
-    gui_create_screen();
+    //gui_create_screen();
+//    lv_demo_widgets();
+//lv_demo_benchmark();
+//lv_demo_music();
+lv_example_button_1();
 
     printf("[GUI] Screen created\n");
 

@@ -195,6 +195,8 @@ if(ENABLE_GUI_9 AND BOARD STREQUAL "simulator0")
     target_link_libraries(firmware
         PRIVATE
             lvgl
+            lvgl_examples
+            lvgl_demos
     )
 
 endif()

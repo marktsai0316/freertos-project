@@ -12,7 +12,8 @@ void widget_navbar_create(lv_obj_t *parent, gui_screen_id_t active)
     gui_theme_apply(bar, true);
     lv_obj_set_size(bar, LV_PCT(100), 42);
     lv_obj_set_flex_flow(bar, LV_FLEX_FLOW_ROW);
-    lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
+    //lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(bar, false);
     for (unsigned i = 0; i < GUI_SCREEN_MAX; ++i) {
         lv_obj_t *btn = lv_button_create(bar);
         lv_obj_set_flex_grow(btn, 1);

@@ -20,7 +20,8 @@ lv_obj_t *gui_screen_base(const char *title, gui_screen_id_t id)
     lv_obj_t *root = lv_obj_create(NULL);
     gui_theme_apply(root, false);
     lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
-    lv_obj_remove_flag(root, LV_OBJ_FLAG_SCROLLABLE);
+    //lv_obj_remove_flag(root, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(root, false);
     widget_header_create(root, title);
     lv_obj_t *body = lv_obj_create(root);
     gui_theme_apply(body, false);

@@ -2540,7 +2540,7 @@
 #define LV_USE_DEMO_VECTOR_GRAPHIC 0
 
 /** Widgets demo */
-#define LV_USE_DEMO_WIDGETS 0
+#define LV_USE_DEMO_WIDGETS 1
 
 /** Flex layout demo */
 #define LV_USE_DEMO_FLEX_LAYOUT 0

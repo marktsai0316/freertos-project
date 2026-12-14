@@ -102,6 +102,9 @@ LVGL 9.x 已經提供 SDL2 Driver，因此 v0.1 不需要自行實作：
 - SDL Event Polling
 這些功能由 LVGL SDL Driver 處理。
 
+新版 LVGL 建議使用專用的 Setter API，取代通用的 lv_obj_remove_flag()。
+舊版寫法：lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+新版寫法：lv_obj_set_scrollable(obj, false);
 bsp/
 ├── include/
 │   ├── bsp_gui.h
@@ -131,3 +134,13 @@ bsp/
     └── gui/
         ├── display_rgb.c
         └── input_ft6336.c
+
+
+C:/Users/Mark/freertos-project/app/gui/gui.c: In function 'gui_task':
+C:/Users/Mark/freertos-project/app/gui/gui.c:138:5: error: implicit declaration of function 'lv_demo_widgets' [-Wimplicit-function-declaration]
+  138 |     lv_demo_widgets();
+      |     ^~~~~~~~~~~~~~~
+[711/1083] Linking CXX static library third_party\lvgl\liblvgl.a
+
+/** Widgets demo */
+#define LV_USE_DEMO_WIDGETS 1
