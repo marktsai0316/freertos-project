@@ -23,7 +23,7 @@ CMakeCache.txt
 .env
 *.key
 *.pem
-storage.img
+*.img
 
 !dist/
 !dist/**
